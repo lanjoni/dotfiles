@@ -1,8 +1,38 @@
 {
+  "permissions": {
+    "deny": [
+      "Bash(rm -rf /*)"
+    ],
+    "ask": [
+      "Bash(nu*)"
+    ],
+    "defaultMode": "auto"
+  },
+  "model": "opus[1m]",
   "enabledPlugins": {
     "typescript-lsp@claude-plugins-official": true,
     "superpowers@claude-plugins-official": true,
     "frontend-design@claude-plugins-official": true,
-    "claude-md-management@claude-plugins-official": true
-  }
+    "claude-md-management@claude-plugins-official": true,
+    "chrome-devtools-mcp@claude-plugins-official": true
+  },
+  "spinnerTipsEnabled": false,
+  "effortLevel": "high",
+  "modelSettings": {
+    "claude-sonnet-5": {
+      "effortLevel": "high"
+    },
+    "claude-opus-5": {
+      "effortLevel": "high"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
+  },
+  "tui": "fullscreen",
+  "voice": {
+    "enabled": true,
+    "mode": "tap"
+  },
+  "skipDangerousModePermissionPrompt": true
 }

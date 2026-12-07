@@ -1,6 +1,10 @@
 -- [nfnl] fnl/plugins/theme.fnl
 local function dark_mode_3f()
-  return ("Dark" == vim.trim(vim.fn.system({"defaults", "read", "-g", "AppleInterfaceStyle"})))
+  if (1 == vim.fn.has("mac")) then
+    return ("Dark" == vim.trim(vim.fn.system({"defaults", "read", "-g", "AppleInterfaceStyle"})))
+  else
+    return ("dark" == vim.o.background)
+  end
 end
 local function set_initial_theme()
   local dark_3f = dark_mode_3f()

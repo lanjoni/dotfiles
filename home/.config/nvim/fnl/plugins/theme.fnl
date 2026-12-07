@@ -1,8 +1,7 @@
 (fn dark-mode? []
-  (= "Dark"
-     (vim.trim
-       (vim.fn.system
-         ["defaults" "read" "-g" "AppleInterfaceStyle"]))))
+  (if (= 1 (vim.fn.has :mac))
+      (= "Dark" (vim.trim (vim.fn.system ["defaults" "read" "-g" "AppleInterfaceStyle"])))
+      (= "dark" vim.o.background)))
 
 (fn set-initial-theme []
   (let [dark? (dark-mode?)]

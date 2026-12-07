@@ -15,6 +15,9 @@ if not vim.loop.fs_stat(lazypath) then
 end
 
 vim.opt.termguicolors = true
+if vim.env.TERM == "xterm-rex" or vim.env.TERM_PROGRAM == "rex" then
+  vim.g.clipboard = "osc52"
+end
 vim.opt.runtimepath:prepend(lazypath)
 vim.loader.enable()
 
